@@ -1,0 +1,110 @@
+@use 'sass:map';
+@use '../tokens/index' as tokens;
+
+$typography-scale: tokens.$typography-scale;
+$font-families: tokens.$font-families;
+
+@function type-token($scale, $token) {
+  @if map.has-key($typography-scale, $scale) {
+    $definition: map.get($typography-scale, $scale);
+
+    @if map.has-key($definition, $token) {
+      $fallback: map.get($definition, $token);
+
+      @return var(--type-#{$scale}-#{$token}, #{$fallback});
+    }
+  }
+
+  @error 'Typography token "#{$scale}" / "#{$token}" is not defined.';
+}
+
+@function font-family-token($name: 'sans') {
+  @if map.has-key($font-families, $name) {
+    $fallback: map.get($font-families, $name);
+
+    @return var(--font-family-#{$name}, #{$fallback});
+  }
+
+  @error 'Font family "#{$name}" is not defined.';
+}
+
+@mixin apply-type($scale, $weight: null, $line-height: null, $tracking: null) {
+  font-size: type-token($scale, 'size');
+  line-height: if($line-height != null, $line-height, type-token($scale, 'line-height'));
+  font-weight: if($weight != null, $weight, type-token($scale, 'weight'));
+  letter-spacing: if($tracking != null, $tracking, type-token($scale, 'tracking'));
+}
+
+@mixin font-family($name: 'sans') {
+  font-family: font-family-token($name);
+}
+
+@mixin smooth-font {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@mixin generate-typography-utilities() {
+  .u-text-left {
+    text-align: left;
+  }
+
+  .u-text-center {
+    text-align: center;
+  }
+
+  .u-text-right {
+    text-align: right;
+  }
+
+  .u-text-justify {
+    text-align: justify;
+  }
+
+  .u-text-uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .u-text-nowrap {
+    white-space: nowrap;
+  }
+
+  .u-text-balance {
+    text-wrap: balance;
+  }
+
+  .u-font-sans {
+    @include font-family('sans');
+  }
+
+  .u-font-serif {
+    @include font-family('serif');
+  }
+
+  .u-font-mono {
+    @include font-family('mono');
+  }
+
+  .u-text-regular {
+    font-weight: 400;
+  }
+
+  .u-text-medium {
+    font-weight: 500;
+  }
+
+  .u-text-semibold {
+    font-weight: 600;
+  }
+
+  .u-text-bold {
+    font-weight: 700;
+  }
+
+  @each $scale, $definition in $typography-scale {
+    .u-text-#{$scale} {
+      @include apply-type($scale);
+    }
+  }
+}
