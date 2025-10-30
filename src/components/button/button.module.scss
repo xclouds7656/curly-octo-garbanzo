@@ -1,0 +1,103 @@
+@use "../../styles/mixins/spacing" as spacing;
+@use "../../styles/mixins/typography" as type;
+
+.button {
+  @include type.apply-type("md");
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing.space("xs");
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  padding: spacing.space("sm") spacing.space("lg");
+  background: var(--theme-surface-subtle);
+  color: var(--theme-text-primary);
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 150ms ease, box-shadow 150ms ease,
+    background 150ms ease, border-color 150ms ease,
+    color 150ms ease;
+
+  &:focus-visible {
+    outline: 3px solid var(--theme-accent-soft);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35);
+    opacity: 0;
+    transition: opacity 150ms ease, box-shadow 250ms ease;
+  }
+
+  &.is-pressed::after {
+    opacity: 1;
+    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.25);
+  }
+}
+
+.button--primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-500),
+    var(--color-secondary-400)
+  );
+  color: var(--theme-text-inverted);
+  box-shadow: var(--shadow-lg);
+
+  &:hover {
+    box-shadow: var(--shadow-xl);
+  }
+}
+
+.button--secondary {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-text-primary);
+
+  &:hover {
+    border-color: var(--theme-accent);
+    color: var(--theme-accent);
+  }
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--theme-text-accent);
+  border-color: transparent;
+
+  &:hover {
+    background: var(--theme-surface-subtle);
+    color: var(--theme-accent-strong);
+  }
+}
+
+.button--lg {
+  @include type.apply-type("lg");
+  padding: spacing.space("md") spacing.space("xl");
+}
+
+.button--sm {
+  @include type.apply-type("sm");
+  padding: spacing.space("xs") spacing.space("md");
+}
+
+.button--fullWidth {
+  width: 100%;
+}
+
+.buttonIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1em;
+}

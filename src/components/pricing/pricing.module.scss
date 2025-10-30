@@ -1,0 +1,143 @@
+@use "../../styles/mixins/spacing" as spacing;
+@use "../../styles/mixins/typography" as type;
+@use "../../styles/mixins/layout" as layout;
+
+.section {
+  display: grid;
+  gap: spacing.space("xl");
+}
+
+.header {
+  text-align: center;
+  @include spacing.stack("sm");
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.toggleGroup {
+  display: inline-flex;
+  background: var(--theme-surface-subtle);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-pill);
+  padding: spacing.space("2xs");
+  gap: spacing.space("2xs");
+  margin: 0 auto;
+
+  :global([data-component="ui-button"]) {
+    border-radius: var(--radius-pill);
+    padding: spacing.space("xs") spacing.space("md");
+  }
+}
+
+.toggleActive {
+  background: var(--theme-accent);
+  color: var(--theme-text-inverted);
+  box-shadow: var(--shadow-md);
+}
+
+.cardGrid {
+  @include layout.tiles(18rem, "lg");
+}
+
+.card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  @include spacing.apply-space(padding, "xl");
+  display: flex;
+  flex-direction: column;
+  gap: spacing.space("lg");
+  box-shadow: var(--shadow-sm);
+  transition: transform 220ms ease, box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--theme-accent);
+}
+
+.cardPopular {
+  border-color: var(--theme-accent);
+  box-shadow: var(--shadow-xl);
+}
+
+.badge {
+  position: absolute;
+  top: spacing.space("md");
+  right: spacing.space("md");
+  background: var(--theme-accent);
+  color: var(--theme-text-inverted);
+  padding: spacing.space("3xs") spacing.space("sm");
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  @include type.apply-type("xs");
+}
+
+.planName {
+  @include type.apply-type("2xl");
+  margin: 0;
+}
+
+.planDescription {
+  @include type.apply-type("md");
+  color: var(--theme-text-secondary);
+  margin: 0;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: spacing.space("xs");
+}
+
+.priceValue {
+  @include type.apply-type("4xl");
+  font-weight: 700;
+  color: var(--theme-text-primary);
+}
+
+.priceTerm {
+  @include type.apply-type("sm");
+  color: var(--theme-text-muted);
+}
+
+.priceNote {
+  @include type.apply-type("sm");
+  color: var(--theme-text-muted);
+  margin: 0;
+}
+
+.featureList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: spacing.space("sm");
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: spacing.space("xs");
+  color: var(--theme-text-secondary);
+  @include type.apply-type("sm");
+}
+
+.featureIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.actions {
+  margin-top: auto;
+}

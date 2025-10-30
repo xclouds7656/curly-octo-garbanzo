@@ -1,0 +1,136 @@
+@use '../tokens/index' as tokens;
+@use './spacing';
+
+@mixin flex-center($direction: row, $gap: null) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: center;
+  align-items: center;
+
+  @if $gap != null {
+    gap: spacing.space($gap);
+  }
+}
+
+@mixin flex-between($direction: row, $gap: null) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: space-between;
+  align-items: center;
+
+  @if $gap != null {
+    gap: spacing.space($gap);
+  }
+}
+
+@mixin cluster($gap: 'md', $align: center) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: $align;
+  gap: spacing.space($gap);
+}
+
+@mixin tiles($min: 16rem, $gap: 'md') {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min, 1fr));
+  gap: spacing.space($gap);
+}
+
+@mixin generate-layout-utilities() {
+  .u-flex {
+    display: flex;
+  }
+
+  .u-inline-flex {
+    display: inline-flex;
+  }
+
+  .u-flex-column {
+    flex-direction: column;
+  }
+
+  .u-flex-row {
+    flex-direction: row;
+  }
+
+  .u-flex-center {
+    @include flex-center();
+  }
+
+  .u-flex-between {
+    @include flex-between();
+  }
+
+  .u-flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  .u-flex-nowrap {
+    flex-wrap: nowrap;
+  }
+
+  .u-justify-center {
+    justify-content: center;
+  }
+
+  .u-justify-between {
+    justify-content: space-between;
+  }
+
+  .u-justify-end {
+    justify-content: flex-end;
+  }
+
+  .u-items-center {
+    align-items: center;
+  }
+
+  .u-items-start {
+    align-items: flex-start;
+  }
+
+  .u-items-end {
+    align-items: flex-end;
+  }
+
+  .u-grid {
+    display: grid;
+    @include spacing.apply-space(gap, 'md');
+  }
+
+  .u-grid-center {
+    display: grid;
+    place-items: center;
+  }
+
+  .u-grid-stretch {
+    display: grid;
+    place-items: stretch;
+  }
+
+  .u-grid-auto-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    @include spacing.apply-space(gap, 'lg');
+  }
+
+  .u-grid-auto-fill {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    @include spacing.apply-space(gap, 'lg');
+  }
+
+  @for $count from 1 through 4 {
+    .u-grid-cols-#{$count} {
+      display: grid;
+      grid-template-columns: repeat(#{$count}, minmax(0, 1fr));
+      @include spacing.apply-space(gap, 'md');
+    }
+  }
+
+  @each $size, $value in tokens.$spacing-scale {
+    .u-stack-#{$size} {
+      @include spacing.stack($size);
+    }
+  }
+}

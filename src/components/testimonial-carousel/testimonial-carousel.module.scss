@@ -1,0 +1,93 @@
+@use "../../styles/mixins/spacing" as spacing;
+@use "../../styles/mixins/typography" as type;
+@use "../../styles/mixins/layout" as layout;
+
+.carousel {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-xl);
+  @include spacing.apply-space(padding, "xl");
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: spacing.space("lg");
+}
+
+.viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  margin: 0;
+  @include spacing.stack("md");
+  transition: opacity 250ms ease;
+}
+
+.slideActive {
+  display: block;
+}
+
+.quote {
+  @include type.apply-type("2xl");
+  font-family: var(--font-family-serif);
+  color: var(--theme-text-primary);
+  text-wrap: balance;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.space("3xs");
+}
+
+.person {
+  @include type.apply-type("lg");
+  font-weight: 600;
+  color: var(--theme-text-primary);
+}
+
+.role {
+  @include type.apply-type("sm");
+  color: var(--theme-text-muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing.space("md");
+  flex-wrap: wrap;
+}
+
+.buttonGroup {
+  display: inline-flex;
+  gap: spacing.space("sm");
+}
+
+.dotGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.space("sm");
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--theme-border);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.dot:focus-visible {
+  outline: 3px solid var(--theme-accent-soft);
+  outline-offset: 2px;
+}
+
+.dotActive {
+  background: var(--theme-accent);
+  transform: scale(1.2);
+}

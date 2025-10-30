@@ -1,0 +1,43 @@
+@use '../mixins/spacing' as spacing;
+@use '../mixins/layout' as layout;
+@use '../mixins/typography' as type;
+@use '../tokens/index' as tokens;
+
+@include spacing.generate-spacing-utilities();
+@include layout.generate-layout-utilities();
+@include type.generate-typography-utilities();
+
+@each $radius, $value in tokens.$radii {
+  .u-radius-#{$radius} {
+    border-radius: var(--radius-#{$radius}, #{$value});
+  }
+}
+
+@each $shadow, $value in tokens.$shadows {
+  .u-shadow-#{$shadow} {
+    box-shadow: var(--shadow-#{$shadow}, #{$value});
+  }
+}
+
+.u-bg-surface {
+  background-color: var(--theme-surface);
+}
+
+.u-bg-surface-subtle {
+  background-color: var(--theme-surface-subtle);
+}
+
+.u-bg-accent {
+  background-color: var(--theme-accent);
+  color: var(--theme-text-inverted);
+}
+
+.u-border-default {
+  border: 1px solid var(--theme-border);
+}
+
+@each $name in ('primary', 'secondary', 'muted', 'accent', 'inverted') {
+  .u-color-text-#{$name} {
+    color: var(--theme-text-#{$name});
+  }
+}

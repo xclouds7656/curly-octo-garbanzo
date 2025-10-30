@@ -1,0 +1,49 @@
+@use 'sass:map';
+@use 'sass:meta';
+@use './maps' as maps;
+
+@function _compose-prefix($prefix, $key) {
+  $key-value: '#{$key}';
+
+  @if $prefix == null or $prefix == '' {
+    @return $key-value;
+  }
+
+  @return '#{$prefix}-#{$key-value}';
+}
+
+@mixin custom-properties-from-map($map, $prefix: null) {
+  @each $key, $value in $map {
+    $property-name: _compose-prefix($prefix, $key);
+
+    @if meta.type-of($value) == 'map' {
+      @include custom-properties-from-map($value, $property-name);
+    } @else {
+      --#{$property-name}: #{$value};
+    }
+  }
+}
+
+@mixin tokens-layer {
+  :root {
+    @include custom-properties-from-map(maps.$color-palette, 'color');
+    @include custom-properties-from-map(maps.$font-families, 'font-family');
+    @include custom-properties-from-map(maps.$typography-scale, 'type');
+    @include custom-properties-from-map(maps.$spacing-scale, 'space');
+    @include custom-properties-from-map(maps.$radii, 'radius');
+    @include custom-properties-from-map(maps.$shadows, 'shadow');
+    @include custom-properties-from-map(maps.$breakpoints, 'breakpoint');
+  }
+}
+
+@mixin emit-theme($theme-name, $selector) {
+  $theme-map: map.get(maps.$themes, $theme-name);
+
+  @if $theme-map == null {
+    @error 'Theme "#{$theme-name}" is not defined in $themes map.';
+  }
+
+  #{$selector} {
+    @include custom-properties-from-map($theme-map, 'theme');
+  }
+}
