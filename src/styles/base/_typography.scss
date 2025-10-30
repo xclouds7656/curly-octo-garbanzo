@@ -1,0 +1,96 @@
+@use '../mixins/typography' as type;
+@use '../mixins/spacing' as spacing;
+
+$heading-scale: (
+  'h1': '5xl',
+  'h2': '4xl',
+  'h3': '3xl',
+  'h4': '2xl',
+  'h5': 'xl',
+  'h6': 'lg'
+);
+
+@each $element, $scale in $heading-scale {
+  #{$element} {
+    @include type.apply-type($scale);
+    color: var(--theme-text-primary);
+    text-wrap: balance;
+    @include spacing.apply-space(margin-bottom, 'sm');
+  }
+}
+
+p {
+  @include type.apply-type('md');
+  color: var(--theme-text-secondary);
+  @include spacing.apply-space(margin-bottom, 'md');
+}
+
+small {
+  @include type.apply-type('sm');
+  color: var(--theme-text-muted);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--theme-text-primary);
+}
+
+a {
+  color: var(--theme-accent);
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+
+a:hover,
+a:focus {
+  color: var(--theme-accent-strong);
+  text-decoration-color: currentColor;
+}
+
+ul:not([role='list']),
+ol:not([role='list']) {
+  list-style-position: outside;
+  @include spacing.apply-space(margin-bottom, 'md');
+  @include spacing.apply-space(padding-left, 'lg');
+}
+
+li + li {
+  @include spacing.apply-space(margin-top, '2xs');
+}
+
+code {
+  font-family: var(--font-family-mono);
+  font-size: var(--type-sm-size);
+  line-height: var(--type-sm-line-height);
+  letter-spacing: var(--type-sm-tracking);
+  background-color: var(--theme-surface-subtle);
+  color: var(--theme-text-accent);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3xs);
+}
+
+pre {
+  font-family: var(--font-family-mono);
+  @include spacing.apply-space(padding, 'md');
+  background-color: var(--theme-surface-subtle);
+  color: var(--theme-text-primary);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+blockquote {
+  border-left: 4px solid var(--theme-accent);
+  background-color: var(--theme-surface-subtle);
+  color: var(--theme-text-secondary);
+  @include spacing.apply-space(margin, 'md');
+  @include spacing.apply-space(padding, 'md');
+  border-radius: var(--radius-md);
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: var(--theme-border);
+  @include spacing.apply-space(margin, 'lg');
+}

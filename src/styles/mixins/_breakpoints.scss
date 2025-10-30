@@ -1,0 +1,45 @@
+@use 'sass:map';
+@use '../tokens/index' as tokens;
+
+$breakpoints: tokens.$breakpoints;
+
+@function breakpoint($name) {
+  @if map.has-key($breakpoints, $name) {
+    @return map.get($breakpoints, $name);
+  }
+
+  @error 'Breakpoint "#{$name}" is not defined in $breakpoints map.';
+}
+
+@mixin respond-to($name, $direction: 'min') {
+  $value: breakpoint($name);
+
+  @if $direction == 'max' {
+    @media (max-width: $value) {
+      @content;
+    }
+  } @else if $direction == 'min' {
+    @if $value == 0 {
+      @content;
+    } @else {
+      @media (min-width: $value) {
+        @content;
+      }
+    }
+  } @else {
+    @error 'Direction must be either "min" or "max".';
+  }
+}
+
+@mixin respond-between($from, $to) {
+  $min: breakpoint($from);
+  $max: breakpoint($to);
+
+  @if $min > $max {
+    @error 'Breakpoint range is invalid.';
+  }
+
+  @media (min-width: $min) and (max-width: $max) {
+    @content;
+  }
+}
