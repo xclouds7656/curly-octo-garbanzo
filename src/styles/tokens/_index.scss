@@ -1,0 +1,5 @@
+@forward 'maps';
+@forward 'properties' show emit-theme, tokens-layer;
+@use 'properties' as props;
+
+@include props.tokens-layer();

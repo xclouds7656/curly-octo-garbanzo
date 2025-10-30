@@ -1,0 +1,33 @@
+@use '../tokens/index' as tokens;
+@use '../mixins/typography' as type;
+
+@include tokens.emit-theme('light', ':root, [data-theme="light"]');
+@include tokens.emit-theme('dark', '[data-theme="dark"]');
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  @include type.font-family('sans');
+  @include type.apply-type('md');
+  @include type.smooth-font;
+  background-color: var(--theme-background);
+  color: var(--theme-text-primary);
+  min-height: 100vh;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+body.overlay-open {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: var(--theme-accent);
+  color: var(--theme-text-inverted);
+}

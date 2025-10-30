@@ -1,0 +1,52 @@
+@use "../../styles/mixins/spacing" as spacing;
+@use "../../styles/mixins/typography" as type;
+@use "../../styles/mixins/layout" as layout;
+
+.container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-secondary-500));
+  color: var(--theme-text-inverted);
+  @include spacing.apply-space(padding, "xl");
+  box-shadow: var(--shadow-xl);
+}
+
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.18), transparent);
+  pointer-events: none;
+}
+
+.stack {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: spacing.space("lg");
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.headline {
+  @include type.apply-type("3xl");
+  margin: 0;
+  color: inherit;
+}
+
+.description {
+  @include type.apply-type("lg");
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.actions {
+  @include layout.cluster("sm");
+  justify-content: center;
+
+  :global([data-component="ui-button"]) {
+    box-shadow: none;
+  }
+}

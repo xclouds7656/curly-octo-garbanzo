@@ -1,0 +1,109 @@
+@use 'sass:map';
+@use '../tokens/index' as tokens;
+
+$spacing-scale: tokens.$spacing-scale;
+
+@function space($size) {
+  @if map.has-key($spacing-scale, $size) {
+    $fallback: map.get($spacing-scale, $size);
+
+    @return var(--space-#{$size}, #{$fallback});
+  }
+
+  @error 'Spacing token "#{$size}" is not defined.';
+}
+
+@mixin apply-space($property, $size) {
+  #{$property}: space($size);
+}
+
+@mixin stack($gap: 'md') {
+  display: flex;
+  flex-direction: column;
+  gap: space($gap);
+}
+
+@mixin generate-spacing-utilities() {
+  .u-m-auto {
+    margin: auto;
+  }
+
+  .u-ml-auto {
+    margin-left: auto;
+  }
+
+  .u-mr-auto {
+    margin-right: auto;
+  }
+
+  .u-mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @each $size, $value in $spacing-scale {
+    .u-m-#{$size} {
+      margin: space($size);
+    }
+
+    .u-mx-#{$size} {
+      margin-left: space($size);
+      margin-right: space($size);
+    }
+
+    .u-my-#{$size} {
+      margin-top: space($size);
+      margin-bottom: space($size);
+    }
+
+    .u-mt-#{$size} {
+      margin-top: space($size);
+    }
+
+    .u-mr-#{$size} {
+      margin-right: space($size);
+    }
+
+    .u-mb-#{$size} {
+      margin-bottom: space($size);
+    }
+
+    .u-ml-#{$size} {
+      margin-left: space($size);
+    }
+
+    .u-p-#{$size} {
+      padding: space($size);
+    }
+
+    .u-px-#{$size} {
+      padding-left: space($size);
+      padding-right: space($size);
+    }
+
+    .u-py-#{$size} {
+      padding-top: space($size);
+      padding-bottom: space($size);
+    }
+
+    .u-pt-#{$size} {
+      padding-top: space($size);
+    }
+
+    .u-pr-#{$size} {
+      padding-right: space($size);
+    }
+
+    .u-pb-#{$size} {
+      padding-bottom: space($size);
+    }
+
+    .u-pl-#{$size} {
+      padding-left: space($size);
+    }
+
+    .u-gap-#{$size} {
+      gap: space($size);
+    }
+  }
+}
